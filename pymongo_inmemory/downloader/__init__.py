@@ -47,7 +47,7 @@ def _download_file(dl_url, destination_file):
         )
         return
 
-    with tempfile.NamedTemporaryFile(delete=False) as temp:
+    with tempfile.NamedTemporaryFile(delete=True) as temp:
         logger.debug("Starting download to temporary location {}".format(temp.name))
         try:
             request.urlretrieve(dl_url, filename=temp.name, reporthook=_dl_reporter)
