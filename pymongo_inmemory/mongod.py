@@ -177,7 +177,10 @@ class Mongod:
 
     @property
     def is_locked(self):
-        return os.path.exists(os.path.join(self.data_folder, "mongod.lock"))
+        lock_file = os.path.join(self.data_folder, "mongod.lock")
+        if not os.path.exists(lock_file):
+            return False
+        return os.path.getsize(lock_file) != 0
 
     @property
     def is_healthy(self):
